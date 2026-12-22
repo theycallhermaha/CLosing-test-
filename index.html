@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One More Thing...</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090812;
+    --plum: #171126;
+    --glow: #30203C;
+    --gold: #C6A46B;
+    --gold-light: #E4C887;
+    --cream: #F4EEE8;
+    --muted: #D8CED1;
+    --lavender: #B7A9C9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(48,32,60,.65), transparent 55%),
+        linear-gradient(145deg, #090812, #171126 55%, #0c0a14);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    transition: background 1.5s ease;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image:
+        radial-gradient(1px 1px at 12% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 78% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 35% 75%, #fff, transparent),
+        radial-gradient(1px 1px at 88% 82%, #fff, transparent),
+        radial-gradient(1px 1px at 55% 12%, #fff, transparent);
+    background-size: 240px 240px;
+    z-index: 0;
+    transition: opacity 4s ease;
+}
+
+body.fake-mode {
+    background: #030303;
+}
+
+body.fake-mode::before {
+    opacity: 0;
+}
+
+/* FINAL FADE TO BLACK */
+
+body.closing-out {
+    background: #000;
+}
+
+body.closing-out::before {
+    opacity: 0;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+
+.scene {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 22px;
+    text-align: center;
+    animation: fadeIn 1s ease both;
+}
+
+.scene.active {
+    display: flex;
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 66px);
+    line-height: 1.15;
+    font-weight: 500;
+    color: var(--cream);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 5vw, 43px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.gold {
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.second-puzzle-heading .cutest-gradient {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-style: italic;
+    background: linear-gradient(110deg, #C6A46B 0%, #F1DCA8 48%, #B88C50 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.success-sparkles {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.success-sparkles span {
+    position: absolute;
+    left: 50%;
+    top: 49%;
+    color: #f0d28e;
+    font-size: var(--size, 16px);
+    opacity: 0;
+    text-shadow: 0 0 12px rgba(240,210,142,.8);
+    animation: sparkleBurst 1.15s ease-out forwards;
+}
+
+@keyframes sparkleBurst {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(95deg); }
+}
+
+.card { position: relative; }
+
+.subtitle {
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+
+.small-copy {
+    color: var(--lavender);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+button {
+    border: 1px solid rgba(198,164,107,.7);
+    background: linear-gradient(135deg, rgba(198,164,107,.17), rgba(198,164,107,.06));
+    color: var(--cream);
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    cursor: pointer;
+    transition: .3s ease;
+    margin-top: 36px;
+}
+
+button:hover {
+    background: rgba(198,164,107,.25);
+    border-color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(198,164,107,.1);
+}
+
+button:focus-visible,
+input:disabled {
+    opacity: .72;
+    cursor: default;
+}
+
+/* MINIMAL MUSIC ICON — RED SLASH APPEARS ONLY WHEN AUDIO IS PAUSED */
+.audio-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(198,164,107,.48);
+    border-radius: 50%;
+    background: rgba(9,8,18,.78);
+    backdrop-filter: blur(10px);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+}
+
+.audio-control::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 30px;
+    border-radius: 2px;
+    background: #e34b58;
+    transform: rotate(42deg) scaleY(0);
+    transition: transform .18s ease;
+    box-shadow: 0 0 5px rgba(227,75,88,.25);
+}
+
+.audio-control.is-muted::after {
+    transform: rotate(42deg) scaleY(1);
+}
+
+.audio-control[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .audio-control {
+        top: 12px;
+        right: 12px;
+        width: 39px;
+        height: 39px;
+        min-width: 39px;
+        font-size: 19px;
+    }
+    .audio-control::after { height: 27px; }
+}
+
+input:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+}
+
+/* ROUNDED PUZZLE BOXES */
+
+.card {
+    border: 1px solid rgba(198,164,107,.28);
+    background: linear-gradient(
+        145deg,
+        rgba(48,32,60,.55),
+        rgba(15,12,25,.75)
+    );
+    backdrop-filter: blur(12px);
+    padding: 40px 30px;
+    border-radius: 20px;
+    margin-top: 35px;
+    box-shadow: 0 20px 70px rgba(0,0,0,.2);
+}
+
+.card p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--cream);
+    font-size: 25px;
+    line-height: 1.55;
+}
+
+input {
+    width: min(100%, 340px);
+    display: block;
+    margin: 28px auto 0;
+    padding: 15px 18px;
+    text-align: center;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(198,164,107,.4);
+    border-radius: 30px;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+input::placeholder {
+    color: rgba(216,206,209,.45);
+}
+
+.feedback {
+    min-height: 25px;
+    margin-top: 17px;
+    color: var(--lavender);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+}
+
+/* AS IT WAS LETTER SLOTS */
+
+.answer-slots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin: 30px auto 8px;
+}
+
+.slot-group {
+    display: flex;
+    gap: 7px;
+}
+
+.answer-slot {
+    width: 34px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid rgba(198,164,107,.65);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    transition: .2s ease;
+}
+
+.answer-slot.filled {
+    border-bottom-color: var(--gold-light);
+    text-shadow: 0 0 15px rgba(228,200,135,.35);
+}
+
+.phrase {
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 6vw, 44px);
+    letter-spacing: 8px;
+    margin: 30px 0 12px;
+}
+
+/* FLOATING HEARTS AND STARS */
+
+.puzzle-decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.puzzle-decor span {
+    position: absolute;
+    color: var(--lavender);
+    opacity: 0;
+    animation: floatDecor 9s ease-in-out infinite;
+}
+
+.puzzle-decor span:nth-child(1) {
+    left: 9%;
+    top: 18%;
+    font-size: 19px;
+    animation-delay: 0s;
+}
+
+.puzzle-decor span:nth-child(2) {
+    right: 12%;
+    top: 26%;
+    font-size: 15px;
+    color: var(--gold-light);
+    animation-delay: 2s;
+}
+
+.puzzle-decor span:nth-child(3) {
+    left: 16%;
+    bottom: 17%;
+    font-size: 14px;
+    animation-delay: 4s;
+}
+
+.puzzle-decor span:nth-child(4) {
+    right: 10%;
+    bottom: 20%;
+    font-size: 21px;
+    color: var(--gold);
+    animation-delay: 1s;
+}
+
+.puzzle-decor span:nth-child(5) {
+    left: 48%;
+    top: 9%;
+    font-size: 12px;
+    color: var(--gold-light);
+    animation-delay: 3s;
+}
+
+.puzzle-decor span:nth-child(6) {
+    right: 30%;
+    bottom: 9%;
+    font-size: 13px;
+    animation-delay: 5s;
+}
+
+@keyframes floatDecor {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) rotate(0deg);
+    }
+    25% {
+        opacity: .65;
+    }
+    70% {
+        opacity: .5;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-45px) rotate(25deg);
+    }
+}
+
+/* VIDEO PAGE — EDITORIAL TWO-COLUMN LAYOUT */
+/* Replace media/secret-video-background.jpg with your chosen background image. */
+
+.video-scene {
+    align-items: flex-start;
+    padding: 58px 5vw;
+    background-image:
+        linear-gradient(rgba(9,8,18,.72), rgba(9,8,18,.82)),
+        url("media/secret-video-background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.video-content {
+    width: 100%;
+    max-width: 1120px;
+    margin: auto;
+    text-align: left;
+}
+
+.video-topline {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.video-topline .video-intro-icon {
+    margin-bottom: 16px;
+}
+
+.video-topline h2 {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.video-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(35px, 7vw, 90px);
+}
+
+.video-description {
+    text-align: left;
+    max-width: 390px;
+}
+
+.video-description .eyebrow {
+    margin-bottom: 18px;
+}
+
+.video-description h3 {
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.video-description p {
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(21px, 2.2vw, 25px);
+    line-height: 1.65;
+    margin-top: 22px;
+}
+
+.video-side {
+    width: 100%;
+    max-width: 360px;
+    justify-self: end;
+}
+
+.video-intro-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--gold-light);
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 24px;
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+.video-intro-icon .heart {
+    color: #c88d9f;
+    font-size: 46px;
+    line-height: 1;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+.video-frame {
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid rgba(198,164,107,.4);
+    border-radius: 18px;
+    background: rgba(255,255,255,.025);
+    box-shadow: 0 20px 65px rgba(0,0,0,.25);
+}
+
+.video-frame video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    height: auto;
+    max-height: min(72svh, 640px);
+    object-fit: contain;
+    object-position: center;
+    background: #08070d;
+    border-radius: 12px;
+}
+
+.video-note {
+    color: var(--lavender);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.video-continue-row {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.video-continue {
+    display: inline-block;
+    width: auto;
+    margin-top: 18px;
+    padding: 12px 22px;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.letter-scramble {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 14px);
+    margin: 25px auto 12px;
+}
+
+.letter-scramble span {
+    width: clamp(39px, 7vw, 54px);
+    height: clamp(45px, 7vw, 60px);
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(198,164,107,.42);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(198,164,107,.12), rgba(255,255,255,.025));
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 4vw, 29px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.16);
+}
+
+.puzzle-hint {
+    margin-top: 14px !important;
+    color: var(--lavender) !important;
+    font-size: 19px !important;
+    font-style: italic;
+}
+
+.name-slots {
+    gap: 10px;
+}
+
+.name-slots .answer-slot {
+    width: clamp(32px, 6vw, 43px);
+}
+
+@media (max-width: 760px) {
+    .video-scene {
+        padding: 42px 22px;
+    }
+
+    .video-topline {
+        margin-bottom: 34px;
+    }
+
+    .video-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .video-description {
+        max-width: 620px;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .video-side {
+        max-width: 360px;
+        width: 100%;
+        justify-self: center;
+    }
+}
+
+/* FINAL LETTER — OPEN, CENTRED DESIGN */
+
+.letter-scene {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 45px 25px;
+    opacity: 1;
+}
+
+.letter-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(198,164,107,.13),
+            rgba(48,32,60,.08) 38%,
+            transparent 72%
+        );
+    opacity: 0;
+    animation: warmLetterGlow 4s ease forwards;
+}
+
+@keyframes warmLetterGlow {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.letter-content {
+    width: 100%;
+    max-width: 790px;
+    margin: auto;
+    text-align: center;
+    transition: opacity 4s ease;
+}
+
+.letter-scene .eyebrow {
+    margin-bottom: 22px;
+}
+
+/* NEW FINAL HEADING */
+
+.letter-heading {
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.3;
+    margin-bottom: 19px;
+    max-width: 740px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* TINY GLOWING HEART */
+
+.letter-heart {
+    display: block;
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    line-height: 1;
+    margin: 0 auto 32px;
+    text-shadow: 0 0 12px rgba(228,200,135,.55);
+    animation: heartPulse 3s ease-in-out infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% {
+        opacity: .7;
+        transform: scale(1);
+        text-shadow: 0 0 9px rgba(228,200,135,.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.13);
+        text-shadow: 0 0 19px rgba(228,200,135,.7);
+    }
+}
+
+/* NO BOX — LETTER APPEARS DIRECTLY ON SCREEN */
+
+.letter-text {
+    width: 100%;
+    max-width: 740px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 22px);
+    line-height: 1.55;
+    text-align: center;
+}
+
+.letter-text p {
+    margin: 0 auto 19px;
+    opacity: 0;
+    filter: blur(9px);
+    transform: translateY(15px);
+}
+
+.letter-text p.reveal {
+    animation: paragraphReveal 2.5s cubic-bezier(.22,.61,.36,1) forwards;
+}
+
+@keyframes paragraphReveal {
+    0% {
+        opacity: 0;
+        filter: blur(9px);
+        transform: translateY(15px);
+    }
+
+    35% {
+        opacity: .3;
+        filter: blur(5px);
+        transform: translateY(9px);
+    }
+
+    70% {
+        opacity: .8;
+        filter: blur(1.5px);
+        transform: translateY(3px);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+/* SIGNATURE */
+
+.signature {
+    text-align: center;
+    margin-top: 27px;
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-style: italic;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(10px);
+    transition:
+        opacity 2s ease,
+        transform 2s ease,
+        filter 2s ease;
+}
+
+.signature.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* FINAL BIRTHDAY MESSAGE */
+
+.letter-footer {
+    text-align: center;
+    color: var(--lavender);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 22px;
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(8px);
+    transition:
+        opacity 2s ease,
+        transform 2s ease,
+        filter 2s ease;
+}
+
+.letter-footer.show {
+    opacity: .9;
+    filter: blur(0);
+    transform: translateY(0);
+}
+
+/* EVERYTHING FADES AWAY TOGETHER */
+
+.letter-scene.fade-out {
+    animation: finalFadeOut 4s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes finalFadeOut {
+    from {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        filter: blur(5px);
+    }
+}
+
+/* FAKE ENDING */
+
+.fake-ending-scene {
+    background: #030303;
+    min-height: 100vh;
+}
+
+.fake-ending-content {
+    max-width: 600px;
+}
+
+.fake-ending-scene .eyebrow {
+    color: #777;
+}
+
+.fake-ending-scene .gold {
+    color: #d8d0c8;
+}
+
+.fake-ending-scene .subtitle {
+    color: #aaa;
+}
+
+.fake-ending-scene .small-copy {
+    color: #777;
+}
+
+.fake-pause {
+    color: #777;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+    margin-top: 35px;
+}
+
+.fade-step {
+    opacity: 0;
+    animation: slowReveal 1.8s ease forwards;
+}
+
+.step-one   { animation-delay: 1s; }
+.step-two   { animation-delay: 3.5s; }
+.step-three { animation-delay: 6s; }
+.step-four  { animation-delay: 9s; }
+.step-five  { animation-delay: 11.5s; }
+.step-six   { animation-delay: 14s; }
+.step-seven { animation-delay: 17s; }
+
+@keyframes slowReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tiny-heart {
+    color: var(--gold);
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .scene {
+        padding: 35px 19px;
+    }
+
+    .card {
+        padding: 32px 21px;
+    }
+
+    .card p {
+        font-size: 22px;
+    }
+
+    .puzzle-decor span:nth-child(1) { left: 4%; }
+    .puzzle-decor span:nth-child(2) { right: 4%; }
+    .puzzle-decor span:nth-child(3) { left: 5%; }
+    .puzzle-decor span:nth-child(4) { right: 5%; }
+
+    .answer-slots {
+        gap: 8px;
+    }
+
+    .letter-scramble {
+        gap: 7px;
+    }
+
+    .video-continue {
+        margin-top: 14px;
+    }
+
+    .slot-group {
+        gap: 5px;
+    }
+
+    .answer-slot {
+        width: 29px;
+        height: 39px;
+        font-size: 24px;
+    }
+
+    .letter-scene {
+        padding: 35px 19px;
+    }
+
+    .letter-heading {
+        font-size: clamp(27px, 7vw, 35px);
+        margin-bottom: 17px;
+    }
+
+    .letter-heart {
+        margin-bottom: 25px;
+    }
+
+    .letter-text {
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    .letter-text p {
+        margin-bottom: 15px;
+    }
+
+    .signature {
+        font-size: 26px;
+        margin-top: 20px;
+    }
+
+    .letter-footer {
+        margin-top: 16px;
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+}
+</style>
+</head>
+
+<body class="fake-mode">
+<main>
+
+    <!-- SCENE 1: FAKE ENDING -->
+
+    <section class="scene fake-ending-scene active" id="fakeEnding">
+        <div class="content fake-ending-content">
+
+            <div class="eyebrow fade-step step-one">
+                THE END
+            </div>
+
+            <h1 class="fade-step step-two">
+                That's <span class="gold">everything.</span>
+            </h1>
+
+            <p class="subtitle fade-step step-three">
+                I hope you enjoyed your birthday surprise.
+            </p>
+
+            <p class="fake-pause fade-step step-four">
+                ...
+            </p>
+
+            <p class="small-copy fade-step step-five">
+                Wait.
+            </p>
+
+            <p class="subtitle fade-step step-six">
+                Ab haath itny b thandy nhe ho rhay socha aagy b bna leti hun hahaa
+            </p>
+
+            <button class="fade-step step-seven"
+                    onclick="showScene('challengeOne')">
+                CONTINUE →
+            </button>
+
+        </div>
+    </section>
+
+
+    <!-- SCENE 2: FOUR-DIGIT MEMORY CODE -->
+
+    <section class="scene puzzle-scene" id="challengeOne">
+
+        <div class="puzzle-decor" aria-hidden="true">
+            <span>♡</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>♥</span>
+            <span>✦</span>
+            <span>♡</span>
+        </div>
+
+        <div class="content">
+            <div class="eyebrow">✦ SOMETHING TO REMEMBER ✦</div>
+
+            <h2>
+                Something can't be
+                <span class="gold">forgotten.</span>
+            </h2>
+
+            <p class="subtitle">
+                Let's see if you remember the little things.
+            </p>
+
+            <div class="card">
+                <p>
+                    Four digits. One little code.<br>
+                    You know the memory it belongs to.
+                </p>
+
+                <input
+                    type="text"
+                    id="colourAnswer"
+                    placeholder="Enter the four-digit code..."
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="4"
+                    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4); handleTypingSound()"
+                    onkeydown="if(event.key === 'Enter') checkColours()"
+                >
+
+                <div class="feedback" id="colourFeedback"></div>
+
+                <button onclick="checkColours()">UNLOCK THE MEMORY</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SCENE 3: THE CUTEST PERSON IN MAHA'S EYES -->
+
+    <section class="scene puzzle-scene" id="challengeTwo">
+
+        <div class="puzzle-decor" aria-hidden="true">
+            <span>♡</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>♥</span>
+            <span>✦</span>
+            <span>♡</span>
+        </div>
+
+        <div class="content">
+            <div class="eyebrow">✦ A VERY IMPORTANT QUESTION ✦</div>
+
+            <h2 class="second-puzzle-heading">
+                Who's the <span class="cutest-gradient">Most Cutest</span><br>
+                <span class="gold">person</span> in the <span class="gold">Eyes of Maha?</span>
+            </h2>
+
+            <div class="card">
+                <p>Choose your answer wisely. This is a very serious matter. 🤭</p>
+
+                <input
+                    type="text"
+                    id="phraseAnswer"
+                    placeholder="Type your answer..."
+                    autocomplete="off"
+                    maxlength="7"
+                    oninput="this.value = this.value.replace(/[^a-zA-Z]/g, '').slice(0, 7); document.getElementById('phraseFeedback').textContent = ''; handleTypingSound()"
+                    onkeydown="if(event.key === 'Enter') checkPhrase()"
+                >
+
+                <div class="feedback" id="phraseFeedback" aria-live="polite"></div>
+                <div class="success-sparkles" id="successSparkles" aria-hidden="true"></div>
+
+                <button id="phraseSubmit" onclick="checkPhrase()">LOCK IT IN</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SCENE 4: PERSONAL VIDEO -->
+
+    <section class="scene video-scene" id="videoScene">
+        <div class="video-content">
+
+            <div class="video-topline">
+                <div class="video-intro-icon">
+                    <span class="moon">☾</span>
+                    <span class="heart">♡</span>
+                </div>
+                <div class="eyebrow">✦ SOMETHING JUST FOR YOU ✦</div>
+                <h2>
+                    Here's something I made
+                    <span class="gold">for you...</span>
+                </h2>
+            </div>
+
+            <div class="video-layout">
+                <div class="video-description">
+                    <div class="eyebrow">A LITTLE PAUSE IN TIME</div>
+                    <h3>Some things are better <span class="gold">kept close.</span></h3>
+                    <p>
+                        I wanted to make you something you could come back to,
+                        not just something you watch once and forget. So here's
+                        a little piece of my thoughts, gathered in one place,
+                        especially for you. I hope it makes you smile. ♡
+                    </p>
+                </div>
+
+                <div class="video-side">
+                    <div class="video-frame">
+                        <!-- Replace media/secret-video.mp4 with your 9:16 CapCut / Instagram Story export.
+                             The video uses contain-fit, so the complete frame stays visible. -->
+                        <video controls playsinline preload="metadata">
+                            <source src="media/secret-video.mp4" type="video/mp4">
+                            Your browser does not support this video.
+                        </video>
+                    </div>
+                    <p class="video-note">Some moments deserve to be kept. ♡</p>
+                    <div class="video-continue-row">
+                        <button class="video-continue" onclick="showScene('endingLetter')">
+                            CONTINUE →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SCENE 5: FINAL LETTER -->
+
+    <section class="scene letter-scene" id="endingLetter">
+
+        <div class="letter-content">
+
+            <div class="eyebrow">
+                ✦ ONE LAST THING ✦
+            </div>
+
+            <h1 class="letter-heading">
+                Some moments end, but the
+                <span class="gold">smiles they leave behind stay...</span>
+            </h1>
+
+            <span class="letter-heart" aria-hidden="true">♡</span>
+
+            <!-- LETTER APPEARS DIRECTLY ON THE BACKGROUND -->
+
+            <div class="letter-text" id="letterText"></div>
+
+            <div class="signature" id="signature">
+                Maha
+            </div>
+
+            <div class="letter-footer" id="letterFooter">
+                HAPPY 19TH! ♡
+            </div>
+
+            <!-- FINAL PAGE MUSIC PLACEHOLDER -->
+
+            <audio id="closingAudio" preload="auto">
+                <source src="media/closing-music.mp3" type="audio/mpeg">
+            </audio>
+
+        </div>
+    </section>
+
+    <!-- The same on-page control switches to the relevant track on each music page. -->
+    <button id="audioControl" class="audio-control" type="button"
+            onclick="togglePageAudio()" aria-label="Pause music" aria-pressed="false" hidden>
+        ♪
+    </button>
+
+</main>
+
+<!-- ONE CONTINUOUS TRACK FOR THE FAKE ENDING TRANSITION + BOTH PUZZLES.
+     Replace media/puzzle-music.mp3 with your one-minute mystery instrumental. -->
+<audio id="puzzleAudio" preload="auto">
+    <source src="media/puzzle-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Typing sound for both puzzle answer fields. Replace with your own sound file. -->
+<audio id="typingAudio" preload="auto" loop>
+    <source src="media/typing-sound.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// TYPING SOUND — plays only while either puzzle answer field is being typed in.
+let typingSoundTimer = null;
+
+function handleTypingSound() {
+    const sound = document.getElementById('typingAudio');
+    if (!sound) return;
+
+    // Restart the short idle timer with every keystroke.
+    if (typingSoundTimer) clearTimeout(typingSoundTimer);
+
+    if (sound.paused) {
+        sound.volume = 0.35;
+        const playAttempt = sound.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') {
+            playAttempt.catch(() => {});
+        }
+    }
+
+    // Stop shortly after the user stops typing, so the sound never carries on.
+    typingSoundTimer = setTimeout(stopTypingSound, 180);
+}
+
+function stopTypingSound() {
+    const sound = document.getElementById('typingAudio');
+    if (typingSoundTimer) {
+        clearTimeout(typingSoundTimer);
+        typingSoundTimer = null;
+    }
+    if (sound) {
+        sound.pause();
+        sound.currentTime = 0;
+    }
+}
+
+['colourAnswer', 'phraseAnswer'].forEach(inputId => {
+    const field = document.getElementById(inputId);
+    if (!field) return;
+    field.addEventListener('blur', stopTypingSound);
+});
+
+// SCENE NAVIGATION
+
+let puzzleMusicStarted = false;
+let currentSceneId = 'fakeEnding';
+
+function updateAudioControl(sceneId) {
+    const control = document.getElementById('audioControl');
+    if (!control) return;
+
+    const hasPageMusic = sceneId === 'challengeOne' ||
+                         sceneId === 'challengeTwo' ||
+                         sceneId === 'endingLetter';
+    control.hidden = !hasPageMusic;
+
+    if (hasPageMusic) {
+        const audio = sceneId === 'endingLetter'
+            ? document.getElementById('closingAudio')
+            : document.getElementById('puzzleAudio');
+        const isPlaying = audio && !audio.paused;
+        control.classList.toggle('is-muted', !isPlaying);
+        control.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
+        control.setAttribute('aria-pressed', String(Boolean(isPlaying)));
+    }
+}
+
+function togglePageAudio() {
+    const audio = currentSceneId === 'endingLetter'
+        ? document.getElementById('closingAudio')
+        : document.getElementById('puzzleAudio');
+    const control = document.getElementById('audioControl');
+    if (!audio || !control) return;
+
+    if (audio.paused) {
+        const playAttempt = audio.play();
+        if (playAttempt !== undefined) {
+            playAttempt.then(() => updateAudioControl(currentSceneId))
+                .catch(() => updateAudioControl(currentSceneId));
+        } else {
+            updateAudioControl(currentSceneId);
+        }
+    } else {
+        audio.pause();
+        updateAudioControl(currentSceneId);
+    }
+}
+
+// Keep the button label accurate if a track is paused, resumed, or reaches its end.
+['puzzleAudio', 'closingAudio'].forEach(audioId => {
+    const track = document.getElementById(audioId);
+    if (!track) return;
+    ['play', 'pause', 'ended'].forEach(eventName => {
+        track.addEventListener(eventName, () => updateAudioControl(currentSceneId));
+    });
+});
+
+function showScene(sceneId) {
+    stopTypingSound();
+    currentSceneId = sceneId;
+
+    document.querySelectorAll('.scene').forEach(scene => {
+        scene.classList.remove('active');
+    });
+
+    const nextScene = document.getElementById(sceneId);
+    nextScene.classList.add('active');
+
+    // Black only on fake ending. The original plum-purple theme returns on puzzles.
+    document.body.classList.toggle('fake-mode', sceneId === 'fakeEnding');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updateAudioControl(sceneId);
+
+    // Start the ONE puzzle track only after the fake-ending CONTINUE click.
+    // The same audio element stays alive across both puzzle scenes, so it never restarts.
+    if (sceneId === 'challengeOne' && !puzzleMusicStarted) {
+        const puzzleAudio = document.getElementById('puzzleAudio');
+        if (puzzleAudio) {
+            puzzleMusicStarted = true;
+            puzzleAudio.volume = 1;
+            const playAttempt = puzzleAudio.play();
+            if (playAttempt !== undefined) {
+                playAttempt.then(() => updateAudioControl(sceneId)).catch(() => {
+                    updateAudioControl(sceneId);
+                    // The puzzles remain usable if the browser blocks audio.
+                });
+            } else {
+                updateAudioControl(sceneId);
+            }
+        }
+    }
+
+    // Puzzle music ends when the final puzzle sends him to the secret video.
+    if (sceneId === 'videoScene') {
+        const puzzleAudio = document.getElementById('puzzleAudio');
+        if (puzzleAudio) {
+            puzzleAudio.pause();
+            puzzleAudio.currentTime = 0;
+        }
+    }
+
+    // Stop the secret video if navigating away from its page.
+    if (sceneId !== 'videoScene') {
+        const video = document.querySelector('#videoScene video');
+        if (video) video.pause();
+    }
+
+    // The final letter starts its own independent closing track.
+    if (sceneId === 'endingLetter') {
+        startFinalLetter();
+    }
+}
+
+
+// FIRST ANSWER: FOUR-DIGIT MEMORY CODE
+
+function checkColours() {
+
+    stopTypingSound();
+    const input = document.getElementById('colourAnswer');
+    const feedback = document.getElementById('colourFeedback');
+    const answer = input.value.replace(/\D/g, '');
+
+    if (answer === '0223') {
+        feedback.textContent = 'Well, look who remembers. 😂';
+        input.disabled = true;
+        setTimeout(() => showScene('challengeTwo'), 1100);
+    } else {
+        feedback.textContent = 'The code is trying... please try again! 😂';
+        input.value = '';
+        input.focus();
+    }
+}
+
+
+// CHECK THE CUTEST-PERSON QUESTION
+
+function burstSuccessSparkles() {
+    const layer = document.getElementById('successSparkles');
+    if (!layer) return;
+    layer.innerHTML = '';
+
+    const sparks = [
+        [-105, -42, 15], [-78, -82, 12], [-34, -105, 17],
+        [28, -108, 13], [76, -78, 16], [108, -35, 12],
+        [-112, 34, 13], [-70, 78, 16], [-24, 105, 12],
+        [36, 102, 17], [82, 70, 13], [112, 28, 15]
+    ];
+
+    sparks.forEach(([dx, dy, size], index) => {
+        const spark = document.createElement('span');
+        spark.textContent = index % 3 === 0 ? '✧' : '✦';
+        spark.style.setProperty('--dx', dx + 'px');
+        spark.style.setProperty('--dy', dy + 'px');
+        spark.style.setProperty('--size', size + 'px');
+        spark.style.animationDelay = (index * 22) + 'ms';
+        layer.appendChild(spark);
+    });
+}
+
+function checkPhrase() {
+    const input = document.getElementById('phraseAnswer');
+    const feedback = document.getElementById('phraseFeedback');
+    const button = document.getElementById('phraseSubmit');
+    const answer = input.value.toLowerCase().replace(/[^a-z]/g, '');
+
+    if (answer === 'zeeshan') {
+        feedback.textContent = "That's my favourite human. ♡";
+        input.disabled = true;
+        button.disabled = true;
+        burstSuccessSparkles();
+        setTimeout(() => showScene('videoScene'), 1550);
+    } else {
+        feedback.textContent = 'Pata nahi jeevan mein abhi kya kya dekhna baaki hai. 😭';
+        input.value = '';
+        input.focus();
+    }
+}
+
+
+// FINAL LETTER — SLOW CINEMATIC REVEAL
+// 30 SECONDS OF READING TIME AFTER THE FOOTER APPEARS
+// THEN A 4 SECOND BLUR-TO-BLACK FADE
+
+const letterParagraphs = [
+
+    "And just like that, my birthday mission comes to an end. I really hope it made you smile and gave you a day worth remembering. ♡",
+
+    "Every page, every detail, had one person in mind, Ofcourse YOU ♡ . I wish I could've seen your reactions while going thru it all. They would've been worth all the coding trauma. 🤣😭",
+
+    "As for why I always go through this khajal khwaari wats the majboori behind it ahmmmmm So, wo maiiii nhe btaungiii. Q k esi baatain btae nhe jaati. 😂🤭",
+
+    "Well, I hope life surprises you in the best possible ways. ♡",
+
+    "Okay, I'm leaving now. My brain has officially submitted a leave application. BYEEE! 😭😂🤍"
+
+];
+
+let letterStarted = false;
+
+function startFinalLetter() {
+
+    if (letterStarted) return;
+    letterStarted = true;
+
+    const letterBox = document.getElementById('letterText');
+    const signature = document.getElementById('signature');
+    const footer = document.getElementById('letterFooter');
+    const audio = document.getElementById('closingAudio');
+    const finalScene = document.getElementById('endingLetter');
+
+    // START FINAL PAGE MUSIC
+
+    if (audio) {
+
+        audio.volume = 1;
+        audio.currentTime = 0;
+
+        const playAttempt = audio.play();
+
+        if (playAttempt !== undefined) {
+            playAttempt.then(() => updateAudioControl('endingLetter')).catch(() => {
+                updateAudioControl('endingLetter');
+                // Final letter works even if music is unavailable.
+            });
+        } else {
+            updateAudioControl('endingLetter');
+        }
+    }
+
+    let paragraphIndex = 0;
+
+    // REVEAL PARAGRAPHS ONE BY ONE
+
+    function revealNextParagraph() {
+
+        if (paragraphIndex >= letterParagraphs.length) {
+            return;
+        }
+
+        const paragraph = document.createElement('p');
+
+        paragraph.textContent = letterParagraphs[paragraphIndex];
+        letterBox.appendChild(paragraph);
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                paragraph.classList.add('reveal');
+            });
+        });
+
+        paragraphIndex++;
+
+        if (paragraphIndex < letterParagraphs.length) {
+            setTimeout(revealNextParagraph, 4000);
+        }
+    }
+
+    // BEGIN THE LETTER
+
+    setTimeout(revealNextParagraph, 700);
+
+    // SIGNATURE APPEARS AFTER THE LAST PARAGRAPH HAS FINISHED REVEALING
+
+    setTimeout(() => {
+        signature.classList.add('show');
+    }, 20500);
+
+    // FINAL BIRTHDAY MESSAGE
+
+    setTimeout(() => {
+        footer.classList.add('show');
+    }, 22500);
+
+
+    // THE FOOTER APPEARS AT 22.5 SECONDS.
+    // KEEP THE COMPLETE LETTER VISIBLE FOR 30 MORE SECONDS.
+    // BEGIN THE FINAL FADE AT 52.5 SECONDS.
+
+    setTimeout(() => {
+
+        // Fade the entire final page with the blur effect.
+
+        finalScene.classList.add('fade-out');
+
+        // Fade the background into complete black.
+
+        document.body.classList.add('closing-out');
+
+        // Fade the music over exactly 4 seconds.
+
+        if (audio && !audio.paused) {
+
+            const fadeDuration = 4000;
+            const fadeInterval = 100;
+            const startingVolume = audio.volume;
+
+            let elapsed = 0;
+
+            const fadeTimer = setInterval(() => {
+
+                elapsed += fadeInterval;
+
+                const progress = Math.min(
+                    elapsed / fadeDuration,
+                    1
+                );
+
+                audio.volume = Math.max(
+                    0,
+                    startingVolume * (1 - progress)
+                );
+
+                if (progress >= 1) {
+                    clearInterval(fadeTimer);
+                    audio.pause();
+                    audio.currentTime = 0;
+                }
+
+            }, fadeInterval);
+        }
+
+    }, 52500);
+
+}
+
+</script>
+
+</body>
+</html>
+
